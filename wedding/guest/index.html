@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Guest List</title>
+  <meta name="description" content="Our cherished wedding guest list — honored to celebrate this special day together." />
+  <meta property="og:title" content="Wedding Guest List" />
+  <meta property="og:description" content="With love and gratitude — our honored guests." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --bg-paper: #ffffff;
+      --bg-tint: #f3ede3;
+      --ink-primary: #24211e;
+      --ink-secondary: #5f5850;
+      --ink-muted: #8f867b;
+      --gold: #b5925b;
+      --gold-soft: rgba(181, 146, 91, 0.22);
+      --gold-glow: rgba(181, 146, 91, 0.12);
+      --sage: #6d7c6b;
+      --sage-soft: rgba(109, 124, 107, 0.12);
+      --border-hairline: rgba(36, 33, 30, 0.09);
+      --shadow-card: 0 8px 30px -12px rgba(36, 33, 30, 0.08),
+        0 1px 3px rgba(36, 33, 30, 0.04);
+      --shadow-card-hover: 0 20px 44px -16px rgba(36, 33, 30, 0.14),
+        0 4px 12px rgba(181, 146, 91, 0.12);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(181, 146, 91, 0.11), transparent 70%),
+        radial-gradient(circle at 12% 85%, rgba(109, 124, 107, 0.07), transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(181, 146, 91, 0.07), transparent 45%);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle stationery grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 56px 24px 88px;
+    }
+
+    /* Outer fine stationery frame */
+    .invitation-frame {
+      position: relative;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 28px;
+      padding: 56px 44px 52px;
+      box-shadow:
+        0 24px 70px -28px rgba(36, 33, 30, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .invitation-frame::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(181, 146, 91, 0.18);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .crest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 18px;
+      color: var(--gold);
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.5vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      max-width: 470px;
+      margin: 0 auto 28px;
+    }
+
+    /* Ornamental divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 28px;
+      max-width: 260px;
+    }
+
+    .ornament-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+
+    .ornament-divider svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Summary Metrics */
+    .stats-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 22px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .stat-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .stat-sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* Search & Filter Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 42px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-primary);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--gold-glow);
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-wrap:focus-within .search-icon {
+      color: var(--gold);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-tint);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      background: var(--gold-soft);
+      color: var(--ink-primary);
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--ink-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(36, 33, 30, 0.08);
+    }
+
+    /* Guest Grid */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .guest-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 22px 20px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: left;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease;
+    }
+
+    .guest-card.animate-in {
+      animation: cardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--index, 0) * 35ms);
+    }
+
+    .guest-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(181, 146, 91, 0.45);
+    }
+
+    .guest-card:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .guest-card.is-highlighted {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px var(--gold-glow), var(--shadow-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .guest-number {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      font-style: italic;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      background: linear-gradient(145deg, #fbf8f3, #efe7da);
+      border: 1px solid rgba(181, 146, 91, 0.28);
+      transition: transform 0.28s ease, background 0.28s ease;
+    }
+
+    .guest-card:hover .monogram {
+      transform: scale(1.06);
+      background: linear-gradient(145deg, #f8f1e4, #ebdcb9);
+    }
+
+    .guest-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .guest-name .plus {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+      padding: 0 2px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(36, 33, 30, 0.06);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .party-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+      color: var(--sage);
+    }
+
+    .party-badge.is-pair {
+      color: #8f6b32;
+    }
+
+    .card-arrow {
+      opacity: 0;
+      transform: translateX(-4px);
+      color: var(--gold);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .guest-card:hover .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--ink-secondary);
+      position: relative;
+      z-index: 2;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state p {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .empty-state span {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      margin-top: 44px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border-hairline);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink-secondary);
+    }
+
+    /* Place Card Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 22, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .place-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-paper);
+      border-radius: 24px;
+      padding: 44px 34px 36px;
+      text-align: center;
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(181, 146, 91, 0.3);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .place-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .place-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(181, 146, 91, 0.2);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-cream);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-tint);
+      color: var(--ink-primary);
+    }
+
+    .modal-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .modal-name {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+
+    .modal-name .plus {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .modal-seats {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+    }
+
+    .modal-message {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .copy-link-btn {
+      position: relative;
+      z-index: 2;
+      appearance: none;
+      border: 1px solid rgba(181, 146, 91, 0.45);
+      background: var(--bg-cream);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .copy-link-btn:hover {
+      background: #f3eadb;
+      border-color: var(--gold);
+    }
+
+    @keyframes cardRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .guest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .invitation-frame {
+        padding: 44px 28px 40px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-shell {
+        padding: 24px 14px 56px;
+      }
+
+      .invitation-frame {
+        padding: 36px 18px 34px;
+        border-radius: 22px;
+      }
+
+      .invitation-frame::after {
+        inset: 8px;
+        border-radius: 16px;
+      }
+
+      .guest-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-wrap {
+        flex: none;
+        width: 100%;
+        max-width: none;
+      }
+
+      .filter-pills {
+        justify-content: center;
+      }
+
+      .stats-bar {
+        gap: 14px;
+        padding: 9px 16px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .guest-card {
+        animation: none;
+      }
+      .guest-card,
+      .place-card,
+      .modal-backdrop {
+        transition: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      body::before,
+      .controls,
+      .modal-backdrop,
+      .card-arrow {
+        display: none !important;
+      }
+      .invitation-frame {
+        box-shadow: none;
+        border: 1px solid #d9d2c5;
+        padding: 28px;
+      }
+      .guest-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .guest-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page-shell">
+    <section class="invitation-frame" aria-label="Wedding Guest List">
+      <header class="hero">
+        <div class="crest" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 3" stroke-opacity="0.55" />
+            <path d="M32 15C34.5 22 39 26.5 46 29C39 31.5 34.5 36 32 43C29.5 36 25 31.5 18 29C25 26.5 29.5 22 32 15Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M22 44C25.5 41.5 28.5 41.5 32 45C35.5 41.5 38.5 41.5 42 44" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">With Love &amp; Gratitude</p>
+        <h1>The Wedding <em>Guest List</em></h1>
+        <p class="subtitle">
+          A heartfelt gathering of our dearest family and friends. Thank you for being part of our story and celebrating this chapter with us.
+        </p>
+
+        <div class="ornament-divider" aria-hidden="true">
+          <span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-opacity="0.55" />
+            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+          </svg>
+          <span></span>
+        </div>
+
+        <div class="stats-bar" aria-label="Guest summary">
+          <div class="stat-item">
+            <span class="stat-num" id="partyCount">15</span>
+            <span>Invitations</span>
+          </div>
+          <span class="stat-sep" aria-hidden="true"></span>
+          <div class="stat-item">
+            <span class="stat-num" id="seatCount">18</span>
+            <span>Honored Guests</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Find your name..."
+            aria-label="Search wedding guest list"
+            autocomplete="off"
+          />
+          <button id="clearSearch" class="clear-btn" type="button" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter guests">
+          <button class="filter-pill active" type="button" data-filter="all" role="tab" aria-selected="true">
+            All (15)
+          </button>
+          <button class="filter-pill" type="button" data-filter="solo" role="tab" aria-selected="false">
+            Solo (12)
+          </button>
+          <button class="filter-pill" type="button" data-filter="pair" role="tab" aria-selected="false">
+            Pairs (3)
+          </button>
+        </div>
+      </div>
+
+      <div id="guestGrid" class="guest-grid" role="list"></div>
+
+      <div id="emptyState" class="empty-state" role="status" aria-live="polite">
+        <p>No matching guest found</p>
+        <span>Try another spelling or clear your search filter.</span>
+      </div>
+
+      <footer class="page-footer">
+        <p class="footer-note">We cannot wait to celebrate with each and every one of you.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Personalized Place Card Modal -->
+  <div id="placeCardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalGuestName" aria-hidden="true">
+    <div class="place-card">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close place card">&times;</button>
+      <p class="modal-eyebrow" id="modalNumber">Invitation No. 01</p>
+      <h2 class="modal-name" id="modalGuestName"></h2>
+      <div class="modal-seats" id="modalSeats"></div>
+      <p class="modal-message">
+        Your presence is the greatest gift we could ask for. Thank you for sharing in our joy and making our wedding unforgettable.
+      </p>
+      <button id="copyGuestLink" class="copy-link-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span id="copyLinkLabel">Copy invitation link</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const GUESTS = [
+        { id: 1, name: "Gab", seats: 1 },
+        { id: 2, name: "Cess", seats: 1 },
+        { id: 3, name: "Kevin", seats: 1 },
+        { id: 4, name: "Carlo", seats: 1 },
+        { id: 5, name: "Dianne", seats: 1 },
+        { id: 6, name: "Laurence", seats: 1 },
+        { id: 7, name: "Eunece", seats: 1 },
+        { id: 8, name: "Lorraine", seats: 1 },
+        { id: 9, name: "Beefloaf", seats: 1 },
+        { id: 10, name: "Jerome", seats: 1 },
+        { id: 11, name: "Ate Tara", seats: 1 },
+        { id: 12, name: "Christian", seats: 1 },
+        { id: 13, name: "Archie + Wife", seats: 2 },
+        { id: 14, name: "Juloy + Wife", seats: 2 },
+        { id: 15, name: "David + Ate Raizza", seats: 2 }
+      ];
+
+      const grid = document.getElementById("guestGrid");
+      const emptyState = document.getElementById("emptyState");
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearch");
+      const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+
+      const modal = document.getElementById("placeCardModal");
+      const modalClose = document.getElementById("modalClose");
+      const modalNumber = document.getElementById("modalNumber");
+      const modalGuestName = document.getElementById("modalGuestName");
+      const modalSeats = document.getElementById("modalSeats");
+      const copyGuestLink = document.getElementById("copyGuestLink");
+      const copyLinkLabel = document.getElementById("copyLinkLabel");
+
+      let activeFilter = "all";
+      let searchQuery = "";
+      let activeGuest = null;
+      let lastFocusedEl = null;
+      let isInitialRender = true;
+
+      function slugify(name) {
+        return name
+          .toLowerCase()
+          .replace(/\+/g, "and")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+      }
+
+      function getInitials(name) {
+        if (name.includes("+")) {
+          const parts = name.split("+").map((p) => p.trim());
+          const first = parts[0].charAt(0).toUpperCase();
+          const second = parts[1].replace(/^Ate\s+/i, "").charAt(0).toUpperCase();
+          return first + "&" + second;
+        }
+        const cleaned = name.replace(/^Ate\s+/i, "");
+        return cleaned.slice(0, 2).toUpperCase();
+      }
+
+      function formatNameHTML(name) {
+        if (!name.includes("+")) {
+          return escapeHTML(name);
+        }
+        const parts = name.split("+");
+        return (
+          escapeHTML(parts[0].trim()) +
+          ' <span class="plus">+</span> ' +
+          escapeHTML(parts[1].trim())
+        );
+      }
+
+      function escapeHTML(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function padNumber(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function getFilteredGuests() {
+        return GUESTS.filter((guest) => {
+          const matchesFilter =
+            activeFilter === "all" ||
+            (activeFilter === "solo" && guest.seats === 1) ||
+            (activeFilter === "pair" && guest.seats === 2);
+
+          const matchesSearch =
+            !searchQuery ||
+            guest.name.toLowerCase().includes(searchQuery.toLowerCase());
+
+          return matchesFilter && matchesSearch;
+        });
+      }
+
+      function renderGuests(highlightedSlug) {
+        const filtered = getFilteredGuests();
+        grid.innerHTML = "";
+
+        if (filtered.length === 0) {
+          emptyState.classList.add("visible");
+          return;
+        }
+        emptyState.classList.remove("visible");
+
+        filtered.forEach((guest, idx) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = isInitialRender ? "guest-card animate-in" : "guest-card";
+          card.setAttribute("role", "listitem");
+          card.style.setProperty("--index", idx);
+
+          const slug = slugify(guest.name);
+          if (highlightedSlug && highlightedSlug === slug) {
+            card.classList.add("is-highlighted");
+          }
+
+          const isPair = guest.seats > 1;
+          const seatLabel = isPair ? "2 Honored Guests" : "1 Honored Guest";
+
+          card.innerHTML = `
+            <div class="card-top">
+              <span class="guest-number">No. ${padNumber(guest.id)}</span>
+              <span class="monogram" aria-hidden="true">${escapeHTML(getInitials(guest.name))}</span>
+            </div>
+            <div class="guest-name">${formatNameHTML(guest.name)}</div>
+            <div class="card-footer">
+              <span class="party-badge ${isPair ? "is-pair" : ""}">
+                ${seatLabel}
+              </span>
+              <span class="card-arrow" aria-hidden="true">View card &rarr;</span>
+            </div>
+          `;
+
+          card.addEventListener("click", () => openModal(guest, card));
+          grid.appendChild(card);
+        });
+      }
+
+      function openModal(guest, triggerEl) {
+        activeGuest = guest;
+        lastFocusedEl = triggerEl || document.activeElement;
+        modalNumber.textContent = "Invitation No. " + padNumber(guest.id);
+        modalGuestName.innerHTML = formatNameHTML(guest.name);
+        modalSeats.textContent =
+          guest.seats > 1 ? "Reserved for 2 Guests" : "Reserved for 1 Guest";
+        copyLinkLabel.textContent = "Copy invitation link";
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+          lastFocusedEl.focus();
+        }
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        clearBtn.classList.toggle("visible", searchQuery.length > 0);
+        renderGuests();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearBtn.classList.remove("visible");
+        searchInput.focus();
+        renderGuests();
+      });
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeFilter = pill.dataset.filter;
+          filterPills.forEach((p) => {
+            const isSelected = p === pill;
+            p.classList.toggle("active", isSelected);
+            p.setAttribute("aria-selected", String(isSelected));
+          });
+          renderGuests();
+        });
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      copyGuestLink.addEventListener("click", async () => {
+        if (!activeGuest) return;
+        const url = new URL(window.location.href);
+        url.searchParams.set("guest", slugify(activeGuest.name));
+        try {
+          await navigator.clipboard.writeText(url.toString());
+          copyLinkLabel.textContent = "Link copied!";
+        } catch {
+          copyLinkLabel.textContent = "Link ready in address bar";
+          window.history.replaceState(null, "", url.toString());
+        }
+        setTimeout(() => {
+          copyLinkLabel.textContent = "Copy invitation link";
+        }, 2200);
+      });
+
+      // Support direct ?guest=slug link highlighting & place card preview
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get("guest");
+      renderGuests(guestParam);
+      isInitialRender = false;
+
+      if (guestParam) {
+        const matched = GUESTS.find((g) => slugify(g.name) === guestParam);
+        if (matched) {
+          setTimeout(() => openModal(matched), 260);
+        }
+      }
+    })();
+  </script>
+</body>
+
+</html>
